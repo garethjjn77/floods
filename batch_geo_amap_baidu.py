@@ -9,7 +9,7 @@ providers = [
         "name":  "amap",
         "url":   "https://restapi.amap.com/v3/geocode/geo",
         "keyarg": "key",
-        "keys":  ["531f40422d499e154636826edf0e10de","f66cf80e20435587e1b677ede4a63790"],
+        "keys":  ["",""],
         "daily_limit": 30000,
         "parse": lambda js: tuple(map(float, js["geocodes"][0]["location"].split(","))),
         "is_ok":  lambda js: js.get("status") == "1" and int(js.get("count", 0)) > 0,
@@ -19,7 +19,7 @@ providers = [
         "name":  "baidu",
         "url":   "https://api.map.baidu.com/geocoding/v3",
         "keyarg": "ak",
-        "keys":  ["4Ud3QZm3zEgtdivLttyO8OLtaeyiJEm0","bWKMDOzLwvUX15hiqrtJz2ml5Oz1aZhW"],
+        "keys":  ["",""],
         "daily_limit": 5000,
         # ret_coordtype=gcj02ll ⇒ 直接返回 GCJ-02 坐标
         "extra": {"output": "json", "ret_coordtype": "gcj02ll"},
@@ -132,3 +132,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
